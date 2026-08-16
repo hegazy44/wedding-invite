@@ -1,0 +1,26 @@
+.footer {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  background: linear-gradient(180deg, var(--rg-cream-2), var(--rg-rose) 220%);
+
+  h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+
+    span {
+      color: var(--rg-gold-dark);
+      font-family: var(--font-en-heading);
+    }
+  }
+
+  p {
+    color: var(--rg-text-soft);
+    margin-bottom: 1.5rem;
+  }
+}
+
+.footer__ornament {
+  font-size: 1.5rem;
+  color: var(--rg-gold);
+  margin-bottom: 1rem;
+}

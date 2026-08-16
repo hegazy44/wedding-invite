@@ -1,0 +1,22 @@
+<section class="rg-section fade-in-up">
+  <h2 class="rg-section-title">{{ lang.t('ourMoments') }}</h2>
+  <div class="rg-divider"></div>
+
+  <div class="gallery__grid">
+    @for (photo of photos; track photo.id) {
+      <button class="gallery__item" (click)="open(photo)">
+        <img [src]="photo.url" [alt]="caption(photo)" loading="lazy" />
+      </button>
+    }
+  </div>
+</section>
+
+@if (lightboxPhoto()) {
+  <div class="gallery__lightbox" (click)="close()">
+    <img [src]="lightboxPhoto()!.url" [alt]="caption(lightboxPhoto()!)" />
+    @if (caption(lightboxPhoto()!)) {
+      <p class="gallery__caption">{{ caption(lightboxPhoto()!) }}</p>
+    }
+    <button class="gallery__close" (click)="close()">✕</button>
+  </div>
+}

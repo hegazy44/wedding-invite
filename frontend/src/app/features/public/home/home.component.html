@@ -1,0 +1,41 @@
+<div class="lang-toggle" (click)="toggleLang()">
+  {{ lang.isAr() ? 'EN' : 'AR' }}
+</div>
+
+@if (loading()) {
+  <div class="loading-screen">
+    <div class="spinner"></div>
+  </div>
+} @else if (error()) {
+  <div class="loading-screen">
+    <p>تعذر تحميل بيانات الدعوة، حاول تاني لاحقاً.</p>
+  </div>
+} @else if (info()) {
+  @if (info()!.heroSoundUrl) {
+    <audio #bgAudio [src]="info()!.heroSoundUrl" loop preload="auto"></audio>
+  }
+
+  <app-hero [info]="info()!" [opened]="opened()" (openInvitation)="openInvitation()"></app-hero>
+
+  @if (opened()) {
+    <div id="welcome-section">
+      <app-family-intro [info]="info()!"></app-family-intro>
+      <app-countdown [info]="info()!"></app-countdown>
+      @if (photos().length) {
+        <app-gallery [photos]="photos()"></app-gallery>
+      }
+      <app-event-details [info]="info()!"></app-event-details>
+      <app-location [info]="info()!"></app-location>
+      <app-guestbook></app-guestbook>
+      <app-footer [info]="info()!"></app-footer>
+    </div>
+  }
+
+  @if (opened() && info()!.heroSoundUrl) {
+    <button class="music-toggle" (click)="toggleMute()" [attr.aria-label]="muted() ? 'تشغيل الصوت' : 'كتم الصوت'">
+      {{ muted() ? '🔇' : '🔊' }}
+    </button>
+  }
+}
+
+<a routerLink="/admin/login" class="admin-link" title="Admin">⚙</a>

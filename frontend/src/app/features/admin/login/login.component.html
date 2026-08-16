@@ -1,0 +1,26 @@
+<div class="login">
+  <form class="login__card rg-card fade-in-up" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="login__ornament">❦</div>
+    <h2>{{ lang.t('adminLogin') }}</h2>
+
+    <label>
+      {{ lang.t('username') }}
+      <input type="text" formControlName="username" autocomplete="username" />
+    </label>
+
+    <label>
+      {{ lang.t('password') }}
+      <input type="password" formControlName="password" autocomplete="current-password" />
+    </label>
+
+    @if (errorMsg()) {
+      <p class="login__error">{{ errorMsg() }}</p>
+    }
+
+    <button class="rg-btn login__submit" type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? '...' : lang.t('login') }}
+    </button>
+
+    <a routerLink="/" class="login__back">← {{ lang.isAr() ? 'رجوع للموقع' : 'Back to site' }}</a>
+  </form>
+</div>

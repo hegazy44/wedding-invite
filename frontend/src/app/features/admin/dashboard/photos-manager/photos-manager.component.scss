@@ -1,0 +1,71 @@
+.photos-manager__upload {
+  display: block;
+  text-align: center;
+  padding: 1.5rem;
+  border: 2px dashed var(--rg-gold);
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--rg-rose-deep);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+
+  input {
+    display: none;
+  }
+}
+
+.photos-manager__error {
+  color: #b3423f;
+  background: rgba(179, 66, 63, 0.08);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.photos-manager__hint {
+  color: var(--rg-text-soft);
+  text-align: center;
+}
+
+.photos-manager__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.photos-manager__item {
+  overflow: hidden;
+  aspect-ratio: 1;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.photos-manager__actions {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  background: rgba(0, 0, 0, 0.5);
+
+  button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: white;
+    padding: 0.4rem;
+    font-size: 0.95rem;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+.photos-manager__delete {
+  color: #ffb3b0;
+}

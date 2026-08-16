@@ -1,0 +1,33 @@
+# Render "Blueprint" — lets you create the whole service in one step via
+# "New +" -> "Blueprint" on Render, instead of configuring everything by hand.
+# Render builds the Dockerfile itself on its own servers - nothing runs
+# locally on your machine.
+services:
+  - type: web
+    name: wedding-invite
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # Fill these in with your real Neon Postgres connection details after
+      # the service is created (Render dashboard -> your service -> Environment).
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      # Your Cloudinary "API Environment variable" (Cloudinary dashboard home page).
+      - key: CLOUDINARY_URL
+        sync: false
+      # Auto-generated securely by Render - you never need to see or set this.
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_ADMIN_DEFAULT_USERNAME
+        value: admin
+      # Change this to your own password before/right after first deploy.
+      - key: APP_ADMIN_DEFAULT_PASSWORD
+        sync: false

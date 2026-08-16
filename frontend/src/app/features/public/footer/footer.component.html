@@ -1,0 +1,11 @@
+<footer class="footer fade-in-up">
+  <div class="footer__ornament">❦</div>
+  <h3>{{ groomName }} <span>&</span> {{ brideName }}</h3>
+  <p>{{ lang.t('footerThanks') }}</p>
+
+  @if (whatsappLink) {
+    <a class="rg-btn footer__whatsapp" [href]="whatsappLink" target="_blank" rel="noopener">
+      {{ lang.t('contactUs') }} 💬
+    </a>
+  }
+</footer>

@@ -1,0 +1,44 @@
+.messages-manager__hint {
+  color: var(--rg-text-soft);
+  text-align: center;
+}
+
+.messages-manager__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.messages-manager__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+}
+
+.messages-manager__text {
+  margin: 0 0 0.4rem;
+  color: var(--rg-text);
+  line-height: 1.7;
+}
+
+.messages-manager__author {
+  margin: 0;
+  color: var(--rg-gold-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.messages-manager__delete {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  color: #b3423f;
+  opacity: 0.75;
+
+  &:hover {
+    opacity: 1;
+  }
+}

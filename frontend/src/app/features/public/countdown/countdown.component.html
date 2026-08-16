@@ -1,0 +1,23 @@
+<section class="rg-section countdown fade-in-up">
+  <h2 class="rg-section-title">{{ lang.t('countdownTitle') }}</h2>
+  <div class="rg-divider"></div>
+
+  <div class="countdown__grid">
+    <div class="countdown__unit rg-card">
+      <span class="countdown__value">{{ remaining().days }}</span>
+      <span class="countdown__label">{{ lang.t('days') }}</span>
+    </div>
+    <div class="countdown__unit rg-card">
+      <span class="countdown__value">{{ remaining().hours }}</span>
+      <span class="countdown__label">{{ lang.t('hours') }}</span>
+    </div>
+    <div class="countdown__unit rg-card">
+      <span class="countdown__value">{{ remaining().minutes }}</span>
+      <span class="countdown__label">{{ lang.t('minutes') }}</span>
+    </div>
+    <div class="countdown__unit rg-card">
+      <span class="countdown__value">{{ remaining().seconds }}</span>
+      <span class="countdown__label">{{ lang.t('seconds') }}</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+@if (loading()) {
+  <p>...جاري التحميل</p>
+} @else {
+  <form class="info-form" [formGroup]="form" (ngSubmit)="submit()">
+
+    <section class="rg-card info-form__section">
+      <h3>أسماء العروسين / Couple Names</h3>
+      <div class="grid-2">
+        <label>اسم العريس (عربي)<input formControlName="groomNameAr" /></label>
+        <label>Groom Name (English)<input formControlName="groomNameEn" /></label>
+        <label>اسم العروسة (عربي)<input formControlName="brideNameAr" /></label>
+        <label>Bride Name (English)<input formControlName="brideNameEn" /></label>
+      </div>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>العائلات / Families</h3>
+      <div class="grid-2">
+        <label>والد العريس (عربي)<input formControlName="groomFatherAr" /></label>
+        <label>Groom's Father (English)<input formControlName="groomFatherEn" /></label>
+        <label>والد العروسة (عربي)<input formControlName="brideFatherAr" /></label>
+        <label>Bride's Father (English)<input formControlName="brideFatherEn" /></label>
+      </div>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>كلمة ترحيب / Welcome Message</h3>
+      <label>بالعربي<textarea rows="3" formControlName="welcomeMessageAr"></textarea></label>
+      <label>English<textarea rows="3" formControlName="welcomeMessageEn"></textarea></label>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>الموعد / Date &amp; Time</h3>
+      <div class="grid-3">
+        <label>التاريخ<input type="date" formControlName="weddingDate" /></label>
+        <label>من الساعة<input type="time" formControlName="startTime" /></label>
+        <label>إلى الساعة<input type="time" formControlName="endTime" /></label>
+      </div>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>المكان / Venue</h3>
+      <div class="grid-2">
+        <label>اسم القاعة (عربي)<input formControlName="venueNameAr" /></label>
+        <label>Venue Name (English)<input formControlName="venueNameEn" /></label>
+        <label>العنوان (عربي)<input formControlName="venueAddressAr" /></label>
+        <label>Address (English)<input formControlName="venueAddressEn" /></label>
+      </div>
+      <p class="info-form__hint">
+        الحقلين دول اختياريين. سيبهم فاضيين وهيتولد للموقع خريطة تلقائي من اسم وعنوان القاعة اللي كتبتهم فوق. ولو
+        عايز رابط مخصص: متلزقش رابط قصير من نوع <code>maps.app.goo.gl</code> أو <code>goo.gl</code> في حقل الـ embed
+        (النوع ده جوجل بيمنعه يتفتح جوه الموقع)؛ استخدم رابط embed كامل بالشكل
+        <code>https://www.google.com/maps?q=اسم_المكان&output=embed</code> بدل كده.
+      </p>
+      <label>
+        رابط خريطة جوجل embed (اختياري)
+        <input formControlName="mapsEmbedUrl" placeholder="https://www.google.com/maps?q=Diamond+Hall+Cairo&output=embed" />
+      </label>
+      <label>
+        رابط "شاهد على الخريطة" (اختياري — ينفع رابط قصير زي maps.app.goo.gl عادي هنا)
+        <input formControlName="mapsLinkUrl" placeholder="https://maps.app.goo.gl/xxxxxxx" />
+      </label>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>تفاصيل إضافية / Other Details</h3>
+      <div class="grid-2">
+        <label>الزي المناسب (عربي)<input formControlName="dressCodeAr" /></label>
+        <label>Dress Code (English)<input formControlName="dressCodeEn" /></label>
+      </div>
+      <label>رقم واتساب للتواصل (بصيغة دولية، مثال +201000000000)
+        <input formControlName="whatsappNumber" />
+      </label>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>فيديو الخلفية / Hero Background Video</h3>
+      @if (currentInfo?.heroVideoUrl) {
+        <video [src]="currentInfo!.heroVideoUrl" controls class="info-form__video-preview"></video>
+      } @else {
+        <p class="info-form__hint">لسه مفيش فيديو مرفوع، هيظهر تدرج ألوان بدلاً منه.</p>
+      }
+      <label class="info-form__file">
+        {{ uploadingVideo() ? 'جاري الرفع...' : 'ارفع فيديو جديد (mp4/webm)' }}
+        <input type="file" accept="video/mp4,video/webm,video/quicktime" (change)="onVideoSelected($event)" [disabled]="uploadingVideo()" />
+      </label>
+    </section>
+
+    <section class="rg-card info-form__section">
+      <h3>موسيقى الخلفية / Background Music</h3>
+      @if (currentInfo?.heroSoundUrl) {
+        <audio [src]="currentInfo!.heroSoundUrl" controls class="info-form__audio-preview"></audio>
+      } @else {
+        <p class="info-form__hint">لسه مفيش موسيقى مرفوعة، الموقع هيفتح من غير صوت.</p>
+      }
+      <label class="info-form__file">
+        {{ uploadingAudio() ? 'جاري الرفع...' : 'ارفع مقطع صوتي (mp3/wav/ogg/m4a)' }}
+        <input type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/x-m4a" (change)="onAudioSelected($event)" [disabled]="uploadingAudio()" />
+      </label>
+      <p class="info-form__hint">الموسيقى هتبدأ تلقائي أول ما الضيف يدوس زرار "اضغط لفتح دعوتك"، وهيقدر يكتمها من زرار السماعة في الموقع.</p>
+    </section>
+
+    @if (savedMsg()) {
+      <p class="info-form__saved">✓ تم الحفظ بنجاح</p>
+    }
+
+    <button class="rg-btn info-form__submit" type="submit" [disabled]="form.invalid || saving()">
+      {{ saving() ? '...جاري الحفظ' : 'حفظ التغييرات' }}
+    </button>
+  </form>
+}

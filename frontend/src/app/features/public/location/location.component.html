@@ -1,0 +1,30 @@
+<section class="rg-section fade-in-up">
+  <h2 class="rg-section-title">{{ lang.t('location') }}</h2>
+  <div class="rg-divider"></div>
+
+  @if (safeMapUrl) {
+    <div class="location__map rg-card">
+      <iframe
+        [src]="safeMapUrl"
+        (load)="onMapLoad()"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+  }
+
+  @if (mapBlocked()) {
+    <p class="location__hint">
+      {{ lang.isAr()
+        ? 'مش شايف الخريطة؟ ممكن يكون فيه إضافة حظر إعلانات شغالة في المتصفح — جرب توقفها، أو دوس الزرار تحت وهيفتحلك جوجل مابس مباشرة.'
+        : "Can't see the map? An ad-blocker extension may be hiding it — try disabling it, or use the button below to open Google Maps directly." }}
+    </p>
+  }
+
+  @if (mapsLinkHref) {
+    <a class="rg-btn rg-btn-outline location__link" [href]="mapsLinkHref" target="_blank" rel="noopener">
+      {{ lang.t('viewOnMaps') }} 📍
+    </a>
+  }
+</section>

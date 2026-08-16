@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Global design tokens - Rose Gold Luxury theme
+   ========================================================================== */
+:root {
+  --rg-cream: #fdf6ee;
+  --rg-cream-2: #f8ece1;
+  --rg-ivory: #fffaf4;
+  --rg-rose: #c48b93;
+  --rg-rose-dark: #a9707c;
+  --rg-rose-deep: #8a5560;
+  --rg-gold: #c9a66b;
+  --rg-gold-light: #e4cfa0;
+  --rg-gold-dark: #a9843f;
+  --rg-text: #4a342e;
+  --rg-text-soft: #7a6259;
+  --rg-white: #ffffff;
+  --rg-shadow: 0 10px 30px rgba(138, 85, 96, 0.15);
+  --rg-shadow-strong: 0 20px 50px rgba(138, 85, 96, 0.25);
+
+  --font-ar-heading: 'El Messiri', 'Cairo', sans-serif;
+  --font-ar-body: 'Cairo', sans-serif;
+  --font-en-heading: 'Cormorant Garamond', serif;
+  --font-en-body: 'Poppins', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--rg-cream);
+  color: var(--rg-text);
+  font-family: var(--font-ar-body);
+  scroll-behavior: smooth;
+}
+
+html[dir='ltr'] body {
+  font-family: var(--font-en-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-ar-heading);
+  color: var(--rg-rose-deep);
+  margin: 0;
+}
+
+html[dir='ltr'] h1,
+html[dir='ltr'] h2,
+html[dir='ltr'] h3,
+html[dir='ltr'] h4 {
+  font-family: var(--font-en-heading);
+}
+
+p, span, a, button, input, textarea, label, select {
+  font-family: inherit;
+}
+
+a {
+  color: var(--rg-rose-dark);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Shared section styling used across the public invitation page */
+.rg-section {
+  padding: 5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rg-section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.rg-subtitle {
+  color: var(--rg-text-soft);
+  font-size: 1.05rem;
+  margin-bottom: 2.5rem;
+}
+
+.rg-divider {
+  width: 90px;
+  height: 2px;
+  margin: 1.25rem auto 2.5rem;
+  background: linear-gradient(90deg, transparent, var(--rg-gold), transparent);
+  position: relative;
+}
+
+.rg-divider::after {
+  content: '❦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--rg-cream);
+  padding: 0 12px;
+  color: var(--rg-gold-dark);
+  font-size: 1.1rem;
+}
+
+.rg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--rg-gold);
+  background: linear-gradient(135deg, var(--rg-gold-light), var(--rg-gold));
+  color: #4a342e;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: var(--rg-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rg-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rg-shadow-strong);
+}
+
+.rg-btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--rg-rose);
+  color: var(--rg-rose-dark);
+}
+
+.rg-card {
+  background: var(--rg-white);
+  border-radius: 18px;
+  box-shadow: var(--rg-shadow);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.9s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+::selection {
+  background: var(--rg-gold-light);
+  color: var(--rg-rose-deep);
+}

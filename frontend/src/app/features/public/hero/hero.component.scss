@@ -1,0 +1,105 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: height 0.6s ease;
+
+  &--compact {
+    height: 70vh;
+  }
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__gradient {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(228, 207, 160, 0.5), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(196, 139, 147, 0.55), transparent 60%),
+    linear-gradient(160deg, #f8ece1, #e9c9c9 55%, #c48b93);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(74, 52, 46, 0.15) 0%, rgba(74, 52, 46, 0.55) 100%);
+}
+
+.hero__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 1.6rem;
+  opacity: 0.5;
+
+  span {
+    position: absolute;
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+  span:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; }
+  span:nth-child(2) { top: 70%; left: 15%; animation-delay: 1.2s; }
+  span:nth-child(3) { top: 20%; left: 85%; animation-delay: 0.6s; }
+  span:nth-child(4) { top: 80%; left: 80%; animation-delay: 1.8s; }
+  span:nth-child(5) { top: 45%; left: 50%; animation-delay: 2.4s; }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--rg-white);
+  padding: 1.5rem;
+}
+
+.hero__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+}
+
+.hero__names {
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  color: var(--rg-white);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.75rem;
+}
+
+.hero__amp {
+  color: var(--rg-gold-light);
+  margin: 0 0.5rem;
+  font-family: var(--font-en-heading);
+}
+
+.hero__date {
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  margin-bottom: 2.25rem;
+  opacity: 0.95;
+}
+
+.hero__cta {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(228, 207, 160, 0.6); }
+  50% { box-shadow: 0 0 0 14px rgba(228, 207, 160, 0); }
+}

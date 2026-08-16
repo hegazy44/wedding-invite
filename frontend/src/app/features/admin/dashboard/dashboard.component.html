@@ -1,0 +1,33 @@
+<div class="dash">
+  <header class="dash__header">
+    <h1>{{ lang.t('dashboard') }}</h1>
+    <div class="dash__header-actions">
+      <a routerLink="/" target="_blank" class="rg-btn rg-btn-outline">{{ lang.t('viewSite') }} ↗</a>
+      <button class="rg-btn" (click)="logout()">{{ lang.t('logout') }}</button>
+    </div>
+  </header>
+
+  <nav class="dash__tabs">
+    <button [class.active]="activeTab() === 'info'" (click)="setTab('info')">
+      {{ lang.isAr() ? 'بيانات الدعوة' : 'Invitation Info' }}
+    </button>
+    <button [class.active]="activeTab() === 'photos'" (click)="setTab('photos')">
+      {{ lang.isAr() ? 'الصور' : 'Photos' }}
+    </button>
+    <button [class.active]="activeTab() === 'messages'" (click)="setTab('messages')">
+      {{ lang.isAr() ? 'رسايل التهنئة' : 'Well Wishes' }}
+    </button>
+    <button [class.active]="activeTab() === 'settings'" (click)="setTab('settings')">
+      {{ lang.isAr() ? 'الإعدادات' : 'Settings' }}
+    </button>
+  </nav>
+
+  <main class="dash__content">
+    @switch (activeTab()) {
+      @case ('info') { <app-info-form></app-info-form> }
+      @case ('photos') { <app-photos-manager></app-photos-manager> }
+      @case ('messages') { <app-messages-manager></app-messages-manager> }
+      @case ('settings') { <app-settings></app-settings> }
+    }
+  </main>
+</div>

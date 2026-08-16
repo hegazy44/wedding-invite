@@ -1,0 +1,19 @@
+<div class="messages-manager">
+  @if (loading()) {
+    <p>...جاري التحميل</p>
+  } @else if (!messages().length) {
+    <p class="messages-manager__hint">مفيش رسايل تهنئة لسه.</p>
+  } @else {
+    <div class="messages-manager__list">
+      @for (msg of messages(); track msg.id) {
+        <div class="messages-manager__item rg-card">
+          <div>
+            <p class="messages-manager__text">{{ msg.message }}</p>
+            <p class="messages-manager__author">— {{ msg.guestName }}</p>
+          </div>
+          <button class="messages-manager__delete" (click)="delete(msg)" title="حذف">🗑</button>
+        </div>
+      }
+    </div>
+  }
+</div>

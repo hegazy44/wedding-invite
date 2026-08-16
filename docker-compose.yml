@@ -1,0 +1,17 @@
+services:
+  wedding-invite:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persists the H2 database file + all uploaded photos/videos across restarts.
+      - wedding-data:/app/data
+    environment:
+      # CHANGE these before going to production / exposing publicly!
+      APP_JWT_SECRET: "change_this_to_a_long_random_secret_before_deploying"
+      APP_ADMIN_DEFAULTUSERNAME: "admin"
+      APP_ADMIN_DEFAULTPASSWORD: "ChangeMe123!"
+    restart: unless-stopped
+
+volumes:
+  wedding-data:

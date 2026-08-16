@@ -1,0 +1,37 @@
+.countdown {
+  background: linear-gradient(180deg, transparent, var(--rg-cream-2));
+}
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(70px, 130px));
+  gap: 1rem;
+  justify-content: center;
+}
+
+.countdown__unit {
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.countdown__value {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  font-family: var(--font-en-heading);
+  color: var(--rg-rose-deep);
+}
+
+.countdown__label {
+  font-size: 0.85rem;
+  color: var(--rg-text-soft);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+  .countdown__grid {
+    grid-template-columns: repeat(2, minmax(90px, 140px));
+  }
+}

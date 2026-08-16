@@ -1,0 +1,42 @@
+<section class="hero" [class.hero--compact]="opened">
+  <div class="hero__media">
+    @if (info.heroVideoUrl) {
+      <video
+        #heroVideo
+        class="hero__video"
+        [src]="info.heroVideoUrl"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        (canplay)="$any($event.target).play()">
+      </video>
+    } @else {
+      <div class="hero__gradient"></div>
+    }
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="hero__petals" aria-hidden="true">
+    <span>🌹</span><span>🌸</span><span>🌷</span><span>🌿</span><span>🌹</span>
+  </div>
+
+  <div class="hero__content fade-in-up">
+    <p class="hero__eyebrow">{{ lang.t('gettingMarried') }}</p>
+    <h1 class="hero__names">
+      {{ groomName }}
+      <span class="hero__amp">{{ lang.t('and') }}</span>
+      {{ brideName }}
+    </h1>
+    <p class="hero__date">{{ formattedDate }}</p>
+
+    @if (!opened) {
+      <button class="rg-btn hero__cta" (click)="openInvitation.emit()">
+        {{ lang.t('tapToOpen') }}
+      </button>
+    }
+  </div>
+</section>

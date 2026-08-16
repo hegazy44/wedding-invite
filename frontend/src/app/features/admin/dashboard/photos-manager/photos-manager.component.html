@@ -1,0 +1,29 @@
+<div class="photos-manager">
+  <label class="photos-manager__upload rg-card">
+    {{ uploading() ? 'جاري الرفع...' : '+ إضافة صور جديدة' }}
+    <input type="file" accept="image/*" multiple (change)="onFileSelected($event)" [disabled]="uploading()" />
+  </label>
+
+  @if (errorMsg()) {
+    <p class="photos-manager__error">{{ errorMsg() }}</p>
+  }
+
+  @if (loading()) {
+    <p>...جاري التحميل</p>
+  } @else if (!photos().length) {
+    <p class="photos-manager__hint">مفيش صور لسه، ارفع أول صورة!</p>
+  } @else {
+    <div class="photos-manager__grid">
+      @for (photo of photos(); track photo.id) {
+        <div class="photos-manager__item rg-card">
+          <img [src]="photo.url" alt="" />
+          <div class="photos-manager__actions">
+            <button (click)="move(photo, -1)" title="تحريك لأعلى">↑</button>
+            <button (click)="move(photo, 1)" title="تحريك لأسفل">↓</button>
+            <button (click)="delete(photo)" class="photos-manager__delete" title="حذف">🗑</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

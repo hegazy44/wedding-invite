@@ -1,0 +1,28 @@
+<section class="rg-section fade-in-up">
+  <h2 class="rg-section-title">{{ lang.t('eventDetails') }}</h2>
+  <div class="rg-divider"></div>
+
+  <div class="details__grid">
+    <div class="details__item rg-card">
+      <span class="details__icon">📅</span>
+      <h4>{{ lang.t('date') }}</h4>
+      <p>{{ formattedDate }}</p>
+    </div>
+    <div class="details__item rg-card">
+      <span class="details__icon">🕖</span>
+      <h4>{{ lang.t('time') }}</h4>
+      <p>{{ formatTime(info.startTime) }} - {{ formatTime(info.endTime) }}</p>
+    </div>
+    <div class="details__item rg-card">
+      <span class="details__icon">💒</span>
+      <h4>{{ lang.t('venue') }}</h4>
+      <p>{{ venueName }}</p>
+      <p class="details__sub">{{ venueAddress }}</p>
+    </div>
+    <div class="details__item rg-card">
+      <span class="details__icon">👗</span>
+      <h4>{{ lang.t('dressCode') }}</h4>
+      <p>{{ dressCode }}</p>
+    </div>
+  </div>
+</section>

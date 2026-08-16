@@ -1,0 +1,85 @@
+.guestbook__form {
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  padding: 1.75rem;
+  text-align: start;
+}
+
+.guestbook__name,
+.guestbook__message {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 166, 107, 0.4);
+  background: var(--rg-ivory);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--rg-text);
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: var(--rg-gold);
+  }
+}
+
+.guestbook__submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.guestbook__error {
+  color: #b3423f;
+  background: rgba(179, 66, 63, 0.08);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.guestbook__success {
+  color: #3d7a4f;
+  background: rgba(61, 122, 79, 0.1);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+  text-align: center;
+}
+
+.guestbook__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.guestbook__card {
+  background: var(--rg-white);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: start;
+  box-shadow: var(--rg-shadow);
+}
+
+.guestbook__text {
+  color: var(--rg-text);
+  line-height: 1.7;
+  margin: 0 0 0.6rem;
+  word-break: break-word;
+}
+
+.guestbook__author {
+  color: var(--rg-gold-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.guestbook__hint {
+  color: var(--rg-text-soft);
+}

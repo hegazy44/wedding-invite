@@ -1,0 +1,46 @@
+<section class="rg-section guestbook fade-in-up">
+  <h2 class="rg-section-title">{{ lang.t('guestbookTitle') }}</h2>
+  <div class="rg-divider"></div>
+  <p class="rg-subtitle">{{ lang.t('guestbookSubtitle') }}</p>
+
+  <form class="guestbook__form rg-card" [formGroup]="form" (ngSubmit)="submit()">
+    <input
+      class="guestbook__name"
+      type="text"
+      formControlName="guestName"
+      [placeholder]="lang.t('guestNamePlaceholder')"
+      maxlength="100"
+    />
+    <textarea
+      class="guestbook__message"
+      rows="2"
+      formControlName="message"
+      [placeholder]="lang.t('guestMessagePlaceholder')"
+      maxlength="500"
+    ></textarea>
+
+    @if (errorMsg()) {
+      <p class="guestbook__error">{{ errorMsg() }}</p>
+    }
+    @if (submitted()) {
+      <p class="guestbook__success">{{ lang.t('guestbookThanks') }}</p>
+    }
+
+    <button class="rg-btn guestbook__submit" type="submit" [disabled]="form.invalid || submitting()">
+      {{ submitting() ? '...' : lang.t('guestbookSend') }}
+    </button>
+  </form>
+
+  @if (!loading() && messages().length) {
+    <div class="guestbook__list">
+      @for (msg of messages(); track msg.id) {
+        <div class="guestbook__card">
+          <p class="guestbook__text">{{ msg.message }}</p>
+          <p class="guestbook__author">— {{ msg.guestName }}</p>
+        </div>
+      }
+    </div>
+  } @else if (!loading()) {
+    <p class="guestbook__hint">{{ lang.t('guestbookEmpty') }}</p>
+  }
+</section>

@@ -1,0 +1,15 @@
+target/
+data/
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# The Angular build is generated fresh by the Dockerfile's frontend-build
+# stage on every deploy, so there's no need to commit the pre-built copy
+# used for local single-jar testing. Keep the folder itself (and index.html
+# as a placeholder) so local `mvn spring-boot:run` doesn't warn about a
+# missing static-resources dir before you've run build.sh once.
+src/main/resources/static/*
+!src/main/resources/static/.gitkeep
